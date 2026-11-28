@@ -50,11 +50,7 @@
 
     </div>
     <script>
-        let shift = false;
-        let lastChecked=null;
-        const items = Array.from(document.querySelectorAll(".item input"));
-        console.log(items);
-
+        // let shift = false;
         // function shiftDown(e) {
         //     // console.log(e.keyCode);
         //     if (e.keyCode === 16) {
@@ -69,34 +65,35 @@
         //         shift = false;
         //     }
         // }
+        // window.addEventListener("keydown", shiftDown);
+        // window.addEventListener("keyup", shiftUp);
+
 
         // заменила собственный флаг для проверки нажатия shift
         //  встроенным e.shiftKey 
-
         // почемуто работает только если члушать click, на input/change выдает undefined
-        
-        function checker(e){
-            console.log(e.shiftKey);
+  
+        let lastChecked = null;
+        const items = Array.from(document.querySelectorAll(".item input"));
+        console.log(items);
 
-            if (e.shiftKey&&e.target.checked&&(lastChecked!=null)){
-                let keyWithShift=items.findIndex(box=>box===e.target);
-                let max=Math.max(keyWithShift,lastChecked);
-                let min=Math.min(keyWithShift,lastChecked);
-                for (let i=min;i<=max;i++){
-                    items[i].checked=true;
+        function checker(e) {
+            // better than findIndex with same условие внутри ахах забыла как там условие на тарабарском
+            let currentIndex = items.indexOf(e.target);
+            if (e.shiftKey && e.target.checked && (lastChecked != null)) {
+                let max = Math.max(currentIndex, lastChecked);
+                let min = Math.min(currentIndex, lastChecked);
+                for (let i = min; i <= max; i++) {
+                    items[i].checked = true;
                 }
             }
-            if(e.target.checked){
-                lastChecked=items.findIndex(box=>box===e.target);
-            }else lastChecked=null;
-
-            
-            console.log(lastChecked);
-
+            if (e.target.checked) {
+                lastChecked = currentIndex;
+            } else lastChecked = null;
+            lastChecked = currentIndex;
         }
-        // window.addEventListener("keydown", shiftDown);
-        // window.addEventListener("keyup", shiftUp);
-        items.forEach(box=>box.addEventListener("click",checker))
+
+        items.forEach(box => box.addEventListener("click", checker))
 
     </script>
     <style>
