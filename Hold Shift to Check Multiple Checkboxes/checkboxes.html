@@ -51,30 +51,52 @@
     </div>
     <script>
         let shift = false;
-        const items = document.querySelectorAll(".item input");
+        let lastChecked=null;
+        const items = Array.from(document.querySelectorAll(".item input"));
         console.log(items);
 
-        function shiftDown(e) {
-            // console.log(e.keyCode);
-            if (e.keyCode === 16) {
-                console.log("shift down");
-                shift = true;
-            }
-        }
+        // function shiftDown(e) {
+        //     // console.log(e.keyCode);
+        //     if (e.keyCode === 16) {
+        //         console.log("shift down");
+        //         shift = true;
+        //     }
+        // }
 
-        function shiftUp(e){
-            if (e.keyCode === 16) {
-                console.log("shift up");
-                shift = false;
-            }
-        }
+        // function shiftUp(e){
+        //     if (e.keyCode === 16) {
+        //         console.log("shift up");
+        //         shift = false;
+        //     }
+        // }
+
+        // заменила собственный флаг для проверки нажатия shift
+        //  встроенным e.shiftKey 
+
+        // почемуто работает только если члушать click, на input/change выдает undefined
+        
         function checker(e){
-            console.log(e.target.checked)
+            console.log(e.shiftKey);
+
+            if (e.shiftKey&&e.target.checked&&(lastChecked!=null)){
+                let keyWithShift=items.findIndex(box=>box===e.target);
+                let max=Math.max(keyWithShift,lastChecked);
+                let min=Math.min(keyWithShift,lastChecked);
+                for (let i=min;i<=max;i++){
+                    items[i].checked=true;
+                }
+            }
+            if(e.target.checked){
+                lastChecked=items.findIndex(box=>box===e.target);
+            }else lastChecked=null;
+
+            
+            console.log(lastChecked);
 
         }
-        window.addEventListener("keydown", shiftDown);
-        window.addEventListener("keyup", shiftUp);
-        items.forEach(box=>box.addEventListener("input",checker))
+        // window.addEventListener("keydown", shiftDown);
+        // window.addEventListener("keyup", shiftUp);
+        items.forEach(box=>box.addEventListener("click",checker))
 
     </script>
     <style>
