@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hold Shift to Check Multiple Checkboxes</title>
 </head>
+
 <body>
     <div class="inbox">
         <div class="day">
@@ -48,26 +50,54 @@
 
     </div>
     <script>
-        const items=document.querySelectorAll(".item");
+        let shift = false;
+        const items = document.querySelectorAll(".item input");
         console.log(items);
+
+        function shiftDown(e) {
+            // console.log(e.keyCode);
+            if (e.keyCode === 16) {
+                console.log("shift down");
+                shift = true;
+            }
+        }
+
+        function shiftUp(e){
+            if (e.keyCode === 16) {
+                console.log("shift up");
+                shift = false;
+            }
+        }
+        function checker(e){
+            console.log(e.target.checked)
+
+        }
+        window.addEventListener("keydown", shiftDown);
+        window.addEventListener("keyup", shiftUp);
+        items.forEach(box=>box.addEventListener("input",checker))
+
     </script>
     <style>
-        html{
-            background-color:cornflowerblue;
+        html {
+            background-color: cornflowerblue;
         }
-        .inbox{
+
+        .inbox {
             background-color: azure;
         }
-        .day{
+
+        .day {
             text-align: center;
             justify-items: center;
             align-items: center;
             margin: 0;
         }
-        .item{
+
+        .item {
             display: flex;
             border: 1px solid rgb(194, 194, 194);
         }
     </style>
 </body>
+
 </html>
