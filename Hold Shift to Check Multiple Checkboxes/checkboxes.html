@@ -86,16 +86,21 @@
                 let min = Math.min(currentIndex, lastChecked);
                 for (let i = min; i <= max; i++) {
                     inputs[i].checked = true;
+                    itemsText[i].classList.add("item--checked");
                 }
             }
             if (e.target.checked) {
                 lastChecked = currentIndex;
-            } else lastChecked = null;
-            for (let i=0;i<itemsText.length;i++){
-                if (inputs[i].checked){
-                    itemsText.style.textDecoration="line-through";
-                }else itemsText.style.textDecoration="none";
+                itemsText[currentIndex].classList.add("item--checked");
+            } else {
+                lastChecked = null;
+                itemsText[currentIndex].classList.remove("item--checked");
             }
+            // for (let i=0;i<itemsText.length;i++){
+            //     if (inputs[i].checked){
+            //         itemsText[i].style.textDecoration="line-through";
+            //     }else itemsText[i].style.textDecoration="none";
+            // }
         }
 
         inputs.forEach(box => box.addEventListener("click", checker))
@@ -116,7 +121,9 @@
             max-width: 400px;
             
         }
-
+        .item--checked {
+            text-decoration: line-through;
+        }
         .day {
             text-align: center;
             justify-inputs: center;
