@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hold Shift to Check Multiple Checkboxes</title>
+</head>
+<body>
+    <div class="inbox">
+        <div class="day">
+            <p>УТРОМ</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>пресс качат</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>т) бегит</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>турник</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>анжуманя</p>
+        </div>
+        <div class="day">
+            <p>ВЕЧЕРОМ</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>пресс качат</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>бегит</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>турник</p>
+        </div>
+        <div class="item">
+            <input type="checkbox">
+            <p>анжуманя</p>
+        </div>
+
+    </div>
+    <script>
+        const items=document.querySelectorAll(".item");
+        console.log(items);
+    </script>
+    <style>
+        html{
+            background-color:cornflowerblue;
+        }
+        .inbox{
+            background-color: azure;
+        }
+        .day{
+            text-align: center;
+            justify-items: center;
+            align-items: center;
+            margin: 0;
+        }
+        .item{
+            display: flex;
+            border: 1px solid rgb(194, 194, 194);
+        }
+    </style>
+</body>
+</html>
