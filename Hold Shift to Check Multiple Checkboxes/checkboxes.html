@@ -72,28 +72,33 @@
         // заменила собственный флаг для проверки нажатия shift
         //  встроенным e.shiftKey 
         // почемуто работает только если члушать click, на input/change выдает undefined
-  
+
         let lastChecked = null;
-        const items = Array.from(document.querySelectorAll(".item input"));
-        console.log(items);
+        const itemsText=Array.from(document.querySelectorAll(".item p"));
+        const inputs = Array.from(document.querySelectorAll(".item input"));
+        console.log(itemsText);
 
         function checker(e) {
             // better than findIndex with same условие внутри ахах забыла как там условие на тарабарском
-            let currentIndex = items.indexOf(e.target);
+            let currentIndex = inputs.indexOf(e.target);
             if (e.shiftKey && e.target.checked && (lastChecked != null)) {
                 let max = Math.max(currentIndex, lastChecked);
                 let min = Math.min(currentIndex, lastChecked);
                 for (let i = min; i <= max; i++) {
-                    items[i].checked = true;
+                    inputs[i].checked = true;
                 }
             }
             if (e.target.checked) {
                 lastChecked = currentIndex;
             } else lastChecked = null;
-            lastChecked = currentIndex;
+            for (let i=0;i<itemsText.length;i++){
+                if (inputs[i].checked){
+                    itemsText.style.textDecoration="line-through";
+                }else itemsText.style.textDecoration="none";
+            }
         }
 
-        items.forEach(box => box.addEventListener("click", checker))
+        inputs.forEach(box => box.addEventListener("click", checker))
 
     </script>
     <style>
@@ -101,14 +106,21 @@
             background-color: cornflowerblue;
         }
 
+        /* body {
+            align-inputs: center;
+            justify-inputs: center;
+        } */
+
         .inbox {
-            background-color: azure;
+            background-color:blanchedalmond;
+            max-width: 400px;
+            
         }
 
         .day {
             text-align: center;
-            justify-items: center;
-            align-items: center;
+            justify-inputs: center;
+            align-inputs: center;
             margin: 0;
         }
 
