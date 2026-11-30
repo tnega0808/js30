@@ -78,10 +78,11 @@
         const inputs = Array.from(document.querySelectorAll(".item input"));
         console.log(itemsText);
 
+
         function checker(e) {
             // better than findIndex with same условие внутри ахах забыла как там условие на тарабарском
             let currentIndex = inputs.indexOf(e.target);
-            if (e.shiftKey && e.target.checked && (lastChecked != null)) {
+            if (e.shiftKey && (lastChecked != null)) {
                 let max = Math.max(currentIndex, lastChecked);
                 let min = Math.min(currentIndex, lastChecked);
                 for (let i = min; i <= max; i++) {
@@ -96,11 +97,6 @@
                 lastChecked = null;
                 itemsText[currentIndex].classList.remove("item--checked");
             }
-            // for (let i=0;i<itemsText.length;i++){
-            //     if (inputs[i].checked){
-            //         itemsText[i].style.textDecoration="line-through";
-            //     }else itemsText[i].style.textDecoration="none";
-            // }
         }
 
         inputs.forEach(box => box.addEventListener("click", checker))
