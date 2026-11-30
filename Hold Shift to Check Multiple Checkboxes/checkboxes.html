@@ -71,7 +71,7 @@
 
         // заменила собственный флаг для проверки нажатия shift
         //  встроенным e.shiftKey 
-        // почемуто работает только если члушать click, на input/change выдает undefined
+        // работает только если члушать click, на input/change выдает undefined
 
         let lastChecked = null;
         const itemsText=Array.from(document.querySelectorAll(".item p"));
@@ -105,16 +105,22 @@
     <style>
         html {
             background-color: cornflowerblue;
+            box-sizing: border-box;
+            font-family: 'helvetica neue';
+            font-size: 20px;
+            font-weight: 200;
         }
 
-        /* body {
-            align-inputs: center;
-            justify-inputs: center;
-        } */
+        *,::after,::before{
+            box-sizing: inherit;
+        }
 
         .inbox {
             background-color:blanchedalmond;
             max-width: 400px;
+            margin: 50px auto;
+            box-shadow: 0 0 10px rgb(63, 121, 230), inset 0 0 2px rgba(0, 0, 0, 0.19);
+
             
         }
         .item--checked {
@@ -122,14 +128,16 @@
         }
         .day {
             text-align: center;
-            justify-inputs: center;
-            align-inputs: center;
             margin: 0;
+            padding: 5px;
+            position: relative;
+            background-color: rgb(253, 221, 174);
         }
 
         .item {
             display: flex;
             border: 1px solid rgb(194, 194, 194);
+            box-shadow: 0 0 10px rgb(253, 221, 174);
         }
     </style>
 </body>
