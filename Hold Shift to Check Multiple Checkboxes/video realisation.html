@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <body>
+        <div class="inbox">
+            <div class="day">
+                <p>УТРОМ</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>пресс качат</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>т) бегит</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>турник</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>анжуманя</p>
+            </div>
+            <div class="day">
+                <p>ВЕЧЕРОМ</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>пресс качат</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>бегит</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>турник</p>
+            </div>
+            <div class="item">
+                <input type="checkbox">
+                <p>анжуманя</p>
+            </div>
+
+        </div>
+        <script>
+            const checkboxes = document.querySelectorAll('.inbox input[type="checkbox"]');
+            // console.log(checkboxes);
+
+            let lastChecked;
+            function handleCheck(e) {
+                // console.log(e);
+                //проверка что shift нажат
+                // и ставим галочку в чекбокс 
+                let inBetween = false;
+                if (e.shiftKey && this.checked) {
+                    // пробегаетмся по всем чекбоксам и отмечаем являются ли они между выделенным и последним выделенным
+                    checkboxes.forEach(checkbox => {
+                        console.log(checkbox);
+                        //"включаем" флаг в начале, выключаем в конце
+                        // все что между будет тоже с включ флагом
+                        if (checkbox === this || checkbox === lastChecked) {
+                            inBetween = !inBetween;
+                        }
+                        //если флаг включен, отмечаем клеточку
+                        if(inBetween){
+                            checkbox.checked=true;
+                        }
+                    });
+
+                }
+                // сохраняем в lastChecked саму структуру, а не ее индекс, как у меня
+                lastChecked = this;
+            }
+
+            checkboxes.forEach(checkbox => checkbox.addEventListener('click', handleCheck));
+        </script>
+    </body>
+
+</html>
