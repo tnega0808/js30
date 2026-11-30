@@ -12,11 +12,11 @@
             <div class="progress">
                 <div class="progress__filled"></div>
             </div>
-            <button class="player__button toggle" title="Toggle Play">▷</button>
-            <input type="range" name="volume" class="player__slider" min="0" max="1" step="0.05" value="1">
-            <input type="range" name="speed" class="player__slider" min="0.5" max="2" step="0.1" value="1">
-            <button data-skip="-10" class="player__button">10s</button>
-            <button data-skip="25" class="player__button">25s</button>
+            <button class="player__button toggle" title="Toggle Play">❚❚</button>
+            <input type="range" name="volume" class="player__slider volume" min="0" max="1" step="0.05" value="1">
+            <input type="range" name="playbackRate" class="player__slider speed" min="0.5" max="2" step="0.1" value="1">
+            <button data-skip="-10" class="player__button jump">10s</button>
+            <button data-skip="25" class="player__button jump">25s</button>
         </div>
     </div>
 
@@ -24,11 +24,40 @@
         let stop=false;
         function playPause(){
             stop=!stop;
-            stop?video.pause():video.play();
+            if (stop){
+                video.pause();
+                toggle.innerText="▶"
+            }else{
+                video.play();
+                toggle.innerText="❚❚"
+            }
         }
         const video=document.querySelector(".viewer")
         const toggle=document.querySelector(".toggle");
         toggle.addEventListener('click',playPause);
+        video.addEventListener("click",playPause);
+        // document.addEventListener('keydown', (event) => {
+        //     if (event.code === 'Space') {
+        //         playPause();
+        //     }
+        // });
+
+
+        function rangeHandler(){
+            // console.log(this.value);
+            // console.log(this);
+            video[this.name]=this.value;
+        }
+        const ranges=document.querySelectorAll(".player__slider");
+        ranges.forEach(range=>range.addEventListener("change",rangeHandler));
+
+
+        function jumpVideo(){
+            video.currentTime+=Number(this.dataset.skip);
+        }
+        const playerButtons=document.querySelectorAll(".jump");
+        playerButtons.forEach(button=>button.addEventListener("click",jumpVideo));
+        console.log(playerButtons)
     </script>
 </body>
 </html>
