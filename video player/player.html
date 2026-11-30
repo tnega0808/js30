@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
 <body>
     <div class="player">
         <video class="player__video viewer" src="video.MP4" autoplay></video>
@@ -19,23 +21,62 @@
             <button data-skip="25" class="player__button jump">25s</button>
         </div>
     </div>
+    <style>
+        .player {
+            max-width: 750px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player__video {
+            width: 100%;
+            display: flex;
+        }
+        .player__controls{
+            background-color: rgba(40, 59, 77,0.5);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .player__controls>button{
+            background: rgba(224, 240, 255, 0.7);
+            border-radius: 15px;
+            color:rgba(40, 59, 77,0.7);
+        }
+        .player__controls>input{
+            accent-color: rgba(40, 59, 77,0.7);
+            
+        }
+        .player:hover .player__controls,
+        .player:focus-within .player__controls {
+        opacity: 1;
+        transform: translateY(0);
+        }
+        
+    </style>
 
     <script>
-        let stop=false;
-        function playPause(){
-            stop=!stop;
-            if (stop){
+        let stop = false;
+        function playPause() {
+            stop = !stop;
+            if (stop) {
                 video.pause();
-                toggle.innerText="▶"
-            }else{
+                toggle.innerText = "▶"
+            } else {
                 video.play();
-                toggle.innerText="❚❚"
+                toggle.innerText = "❚❚"
             }
         }
-        const video=document.querySelector(".viewer")
-        const toggle=document.querySelector(".toggle");
-        toggle.addEventListener('click',playPause);
-        video.addEventListener("click",playPause);
+        const video = document.querySelector(".viewer")
+        const toggle = document.querySelector(".toggle");
+        toggle.addEventListener('click', playPause);
+        video.addEventListener("click", playPause);
         // document.addEventListener('keydown', (event) => {
         //     if (event.code === 'Space') {
         //         playPause();
@@ -43,21 +84,22 @@
         // });
 
 
-        function rangeHandler(){
+        function rangeHandler() {
             // console.log(this.value);
             // console.log(this);
-            video[this.name]=this.value;
+            video[this.name] = this.value;
         }
-        const ranges=document.querySelectorAll(".player__slider");
-        ranges.forEach(range=>range.addEventListener("change",rangeHandler));
+        const ranges = document.querySelectorAll(".player__slider");
+        ranges.forEach(range => range.addEventListener("change", rangeHandler));
 
 
-        function jumpVideo(){
-            video.currentTime+=Number(this.dataset.skip);
+        function jumpVideo() {
+            video.currentTime += Number(this.dataset.skip);
         }
-        const playerButtons=document.querySelectorAll(".jump");
-        playerButtons.forEach(button=>button.addEventListener("click",jumpVideo));
+        const playerButtons = document.querySelectorAll(".jump");
+        playerButtons.forEach(button => button.addEventListener("click", jumpVideo));
         console.log(playerButtons)
     </script>
 </body>
+
 </html>
