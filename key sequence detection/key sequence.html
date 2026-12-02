@@ -6,6 +6,29 @@
     <title>Key Sequence Detection</title>
 </head>
 <body>
-    
+    <script>
+
+        function keyHandler(e){
+            // console.log(e.key);
+            pressed.push(...e.key);
+            // console.log(pressed);
+
+            // доаустим, secretCode="cat". тогда -secretCode.length-1=-4 всегда. 
+            // еслии в splice start<0, то становится start=0
+            // абвгдежзи начнем с буквы е
+            // deletecount=9-3=6
+            // //pressed.splice(-secretCode.length-1,pressed.length-secretCode.length);
+
+            // короче реализация у wesbos немного кривая, в том плане что будет работать только если добавляется строго по одному элементу. иначе удаление будет просиходить уже с "серидины" массива и получится бред
+            // честнее каждый раз удалять с начала массива стольок, сколько разница между длинами
+            pressed.splice(0,pressed.length-secretCode.length);
+            if (pressed.join("")===secretCode){                
+                console.log("ану стой!");
+            }
+        }
+        const secretCode="мыш кродется";
+        let pressed=[];
+        window.addEventListener("keyup",keyHandler);
+    </script>
 </body>
 </html>
